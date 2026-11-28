@@ -136,8 +136,7 @@ all serial communication to see how the image is beeing transfered down the line
 
 I'm working with 2.9'' (black, white, red, yellow capable), with resolution 296x128 px.
 
-I set device to single rectangle, yellow. If we assume resolution, we have 37_888 pixels in total,  which can have 4 colors, so 151552 bits in total to represent that without any compression,
-which is 18994 bytes ( we get only 264 ). 
+I set device to single rectangle, yellow. If we assume resolution, we have 37_888 pixels in total,  which can have 4 colors, so (x2 since 2 bits per color)  bits in total to represent that without any compression, which is 9427 bytes ( we get only 264 ). 
 
 Than I added an empty textbox which yielded 264 bytes ( but content was not the same ). I have to write those files somehow if I'm gonna reference them, gonna do that today.
 
