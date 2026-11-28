@@ -171,4 +171,30 @@ that is it for today.
 
 The diffs are at `logs/28_11_2026/mqtt_packet_diffs`
 
+# day 6
+
+So based on the finding of @Picard2000:
+  - they use RLE to compress the picture, and entire picture can be extracted from the packet.
+  - entire packet structure is now known 
+  - comm is end2end crypted ( hardware aes128 probably, since packet encryption is not done in hd_slave  )
+
+
+That resolves some of yesterdays questions, but otherwise this was not a very productive day.
+
+Tried to follow up mqtt_client binary to see how packets are sent to devices, but that was very stupid, cause later I noticed
+image-set packets just passthrough directly to serial ( though it does b64-decode ).
+
+The image-set packet strucutre is :
+```
+1-byte - something?
+6-byte device id (e.g. CE 01 0F 00 ..)
+4-byte counter
+length fields (the content length is at offset 11, big-endian; total = length + 4)
+payload (for an image: dimensions, a content checksum, then the RLE bitmap)
+4-byte trailer
+```
+
+AES key same for all devices? Located in eFuse memory? Can be read by SWD? 
+AES key calculated based on device MAC?
+
 
