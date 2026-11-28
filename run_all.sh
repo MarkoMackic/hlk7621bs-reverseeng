@@ -47,16 +47,10 @@ sshpass -e ssh basestation sh < mqtt_client.sh 2>&1 | tee "$logs/client.log" &
 # wait for 10 secs 
 sleep 10
 # start port redirection
-cat socat1.sh | sed s/\$PN/0/g | sshpass -e ssh basestation >"$logs/socat0.log" 2>&1 &
-cat socat1.sh | sed s/\$PN/1/g | sshpass -e ssh basestation >"$logs/socat1.log" 2>&1 &
-cat socat1.sh | sed s/\$PN/2/g | sshpass -e ssh basestation >"$logs/socat2.log" 2>&1 &
-cat socat1.sh | sed s/\$PN/3/g | sshpass -e ssh basestation >"$logs/socat3.log" 2>&1 &
-
-##sshpass -e ssh basestation sh <<< $(cat socat1.sh | sed s/\$PN/1/) 2>&1 > "$logs/socat1.log" &
-#sshpass -e ssh basestation sh <<< $(cat socat1.sh | sed s/\$PN/2/) 2>&1 > "$logs/socat2.log" &
-#sshpass -e ssh basestation sh <<< $(cat socat1.sh | sed s/\$PN/3/) 2>&1 > "$logs/socat3.log" &
-
-
-
+cat socat.sh | sed s/\$PN/0/g | sshpass -e ssh basestation >"$logs/socat0.log" 2>&1 &
+cat socat.sh | sed s/\$PN/1/g | sshpass -e ssh basestation >"$logs/socat1.log" 2>&1 &
+cat socat.sh | sed s/\$PN/2/g | sshpass -e ssh basestation >"$logs/socat2.log" 2>&1 &
+cat socat.sh | sed s/\$PN/3/g | sshpass -e ssh basestation >"$logs/socat3.log" 2>&1 &
+# wait for background processes
 wait
 
