@@ -279,3 +279,9 @@ which would unset that protection.
 
 But there might be a way to glitch it, and it might not be that case at all, so I'll have to analyze a bit more.
 
+Also could be due to internal flash not initialized? ( so add some time after reset before halting ? ) 
+
+But : https://github.com/princewzy/EPD-nRF5-ZKC42V-GR5513/blob/main/tools/gr5513_flash_support.py ( good ) 
+
+The only problem is I don't have cmsis-dap hardware, so I have to write this esp script, but when we're at it, I'm also going 
+to extract the boot rom ( so I could get more info on the specific addresses used here, like swd_disable_bp  )
