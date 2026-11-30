@@ -197,4 +197,85 @@ payload (for an image: dimensions, a content checksum, then the RLE bitmap)
 AES key same for all devices? Located in eFuse memory? Can be read by SWD? 
 AES key calculated based on device MAC?
 
+# day 7
+
+I will try to extract the firmware from display device. 
+
+I burned esp-usb-bridge (https://github.com/espressif/esp-usb-bridge) to another esp32s3 device and I'm going to use
+it to swd into display.
+
+# day 7
+
+I tried to dump the firmware from the tag using esp-usb-bridge as swd probe and openocd-esp32 but without success.
+
+So I decided to do glitching on GR551 chip of device and do raw swd readout.
+
+So just to point out APs use GR5515 while displays use GR5513. Some info can be found https://docs.goodix.com/en/online/detail/gr551x_datasheet/Rev.2.6/3c3125a09006e656305d0e61df21039c
+
+After fiddeling a bit more with esp-usb-bride, hooking up an oscilloscope, I've noticed clock frequency doesn't go beyond 4Mhz.
+
+I've also attached a cable to core voltage LDO output so I could do the glitching if needed.
+
+So after attaching oscilloscope, and also connecting swd/swcl to pins 13/14 ( both of which are pulled up as it seems ), 
+interesting thing happened, esl tag would blink blue and then shutdown ( I suppose the app is not started if both swd/swcl pins
+are pulled high ). If I disconnect them, tag boots normally ( blue light, then flashing different colors ) 
+
+So much problems compiling libSWD-ESP, hasn't been updated in years. I will fork it now, just change things to compile at first, and later get it into shape if 
+iI have time or will to do so.
+
+Also default signness of ESP32 toolchain for char is unsigned ( thought that was wierd )
+
+Got the response from the chip for the first time :) Valid DAP id.
+
+Compiling of tools/esp32s3_readgr551:
+
+`EXTRA_CFLAGS=-fsigned-char EXTRA_CXX_FLAGS=-fsigned-char pio run -t upload -t monitor`
+
+I will update the libSWD-esp32 today ( fork + make changes I had to do to get it to compile ) 
+
+Let's try to read the entire flash of the chip now.
+
+GR5513 SoC:
+RAM space: 0x3000_0000 to 0x3001_FFFF, 0x0080_0000 to 0x0081_FFFF (Aliase), 128 KB in total
+Flash space: 0x0100_0000 to 0x0107_FFFF, 0x0300_0000 to 0x0307_FFFF (Aliase), 512 KB in total
+
+
+That library sucked, there is a new hope https://github.com/huming2207/swd-esp
+
+OK, got it to work ( I can successfuly swd into the device, halt program execution and that's all good ) 
+
+But I'm getting for every memory read. 
+
+```
+I (85924) main: Reading from 0x0107dc00                                                                                                                                                                     
+I (85924) main: 0x3fce9bfc   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85924) main: 0x3fce9c0c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85934) main: 0x3fce9c1c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85944) main: 0x3fce9c2c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85944) main: 0x3fce9c3c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85954) main: 0x3fce9c4c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85964) main: 0x3fce9c5c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85974) main: 0x3fce9c6c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85984) main: 0x3fce9c7c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (85994) main: 0x3fce9c8c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (86004) main: 0x3fce9c9c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (86004) main: 0x3fce9cac   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (86014) main: 0x3fce9cbc   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (86024) main: 0x3fce9ccc   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|                                                                                                           
+I (86034) main: 0x3fce9cdc   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86044) main: 0x3fce9cec   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86054) main: 0x3fce9cfc   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86064) main: 0x3fce9d0c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86064) main: 0x3fce9d1c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86074) main: 0x3fce9d2c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86084) main: 0x3fce9d3c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86094) main: 0x3fce9d4c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86104) main: 0x3fce9d5c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+I (86114) main: 0x3fce9d6c   15 48 67 b3 15 48 67 b3  15 48 67 b3 15 48 67 b3  |.Hg..Hg..Hg..Hg.|
+```
+
+As per reading, there is posibility from manufacturers to lock access to flash memory from DP and all you can do in that case is erase all 
+which would unset that protection.
+
+But there might be a way to glitch it, and it might not be that case at all, so I'll have to analyze a bit more.
 
