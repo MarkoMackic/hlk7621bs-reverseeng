@@ -204,7 +204,7 @@ I will try to extract the firmware from display device.
 I burned esp-usb-bridge (https://github.com/espressif/esp-usb-bridge) to another esp32s3 device and I'm going to use
 it to swd into display.
 
-# day 7
+# day 7/8
 
 I tried to dump the firmware from the tag using esp-usb-bridge as swd probe and openocd-esp32 but without success.
 
@@ -244,7 +244,7 @@ That library sucked, there is a new hope https://github.com/huming2207/swd-esp
 
 OK, got it to work ( I can successfuly swd into the device, halt program execution and that's all good ) 
 
-But I'm getting for every memory read. 
+But I'm getting same data for every memory read reqest. 
 
 ```
 I (85924) main: Reading from 0x0107dc00                                                                                                                                                                     

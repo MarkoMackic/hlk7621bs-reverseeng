@@ -1,0 +1,3 @@
+[submodule "tools/gr551"]
+	path = tools/gr551
+	url = git@github.com:MarkoMackic/gr551.git
