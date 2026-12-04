@@ -293,3 +293,15 @@ Worked on extracting the flash image from ESP tag.
 
 I extracted both boot rom and flash image from the tag. 
 
+Been reading also that you can't directly write firmware back to device flash,
+since it's not memory mapped for write, but only for readout. 
+
+If I plan to flash these display devices I'm going to have to explore FLM ( Flash programming algorithm file  )
+
+I need to analyze the image and understand what is going on, I suppose that is next. 
+
+Then if EFuse holds the key I will try to write program to dump it, load it into targets RAM, set program counter, and execute.
+
+When I do that, I have other display device, I will try to confirm key is the same. 
+
+If it is not, I will try to figure out if there is an algorithm linking key to mac address of display device.
