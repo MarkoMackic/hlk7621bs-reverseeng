@@ -305,3 +305,7 @@ Then if EFuse holds the key I will try to write program to dump it, load it into
 When I do that, I have other display device, I will try to confirm key is the same. 
 
 If it is not, I will try to figure out if there is an algorithm linking key to mac address of display device.
+
+More readings:
+   - https://github.com/OpenEPaperLink/OpenEPaperLink/tree/master
+   - https://dmitry.gr/?r=05.Projects&proj=29.%20eInk%20Price%20Tags#_TOC_888a77f5ac0748b6c8001822417df8b6
