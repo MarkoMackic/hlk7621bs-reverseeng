@@ -285,3 +285,11 @@ But : https://github.com/princewzy/EPD-nRF5-ZKC42V-GR5513/blob/main/tools/gr5513
 
 The only problem is I don't have cmsis-dap hardware, so I have to write this esp script, but when we're at it, I'm also going 
 to extract the boot rom ( so I could get more info on the specific addresses used here, like swd_disable_bp  )
+
+
+# day 9/10/11
+
+Worked on extracting the flash image from ESP tag. 
+
+I extracted both boot rom and flash image from the tag. 
+
