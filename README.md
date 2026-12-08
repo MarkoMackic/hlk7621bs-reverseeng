@@ -308,4 +308,26 @@ If it is not, I will try to figure out if there is an algorithm linking key to m
 
 More readings:
    - https://github.com/OpenEPaperLink/OpenEPaperLink/tree/master
-   - https://dmitry.gr/?r=05.Projects&proj=29.%20eInk%20Price%20Tags#_TOC_888a77f5ac0748b6c8001822417df8b6
+   - https://dmitry.gr/?r=05.Projects&proj=29.%20eInk%20Price%20Tags
+
+
+# day 12
+
+Looking into FLM ( flash load algorithm ) to load modified firmware wich does not disable swd into flash.
+
+I have found that my laptop bluetooth is ble capable, so I might try to simulate basestation hardware
+directly from it: 
+
+https://github.com/kevincar/bless 
+
+Currently doing the cheskum verification and overwrite tooling so I could freely modify the binary on flash.
+
+As per info I found online the checksum is calculated over loadAddr to loadAddr+binSize, and it's simple addition of all the bytes with uint32_t result.
+
+Wrote checkum verification and overwrite, also extended my interface for memory read/write, and reg read so far.
+
+It all goes in direction of having FLM loaded onto chip and rewritten.
+
+
+
+
