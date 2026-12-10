@@ -329,5 +329,17 @@ Wrote checkum verification and overwrite, also extended my interface for memory 
 It all goes in direction of having FLM loaded onto chip and rewritten.
 
 
+# day 13 
+
+Execution from RAM is achieved.
+
+What I noticed is program counter must be in the flash domain ( 0x101dc6e ) for everything to work. I.e it seems if interrupted earlier hardware is not ready yet.
+
+What I've done is tidied up the debugger a bit, should be more robust, but whatever, now I'm going to load flm and rewrite flash to one I created that enables SWD 
+debugging across all code path.
+
+Though that was not really necessary for the final outcome of the project, it was more fun than looking at the ghidra screen.
+
+My brother run LLMs against the firmware extracts, and the key might not even be in the eFuse (OTP) memory, it might be just in GDX_NVDS portion of flash (0x107f000+).
 
 
